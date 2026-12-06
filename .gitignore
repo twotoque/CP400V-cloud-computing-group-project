@@ -1,0 +1,13 @@
+.env
+*.env
+!.env.example
+backups/
+*.sql.gz
+*.dump
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.vscode/
+.idea/

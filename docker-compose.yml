@@ -1,0 +1,30 @@
+name: smart-building
+
+services:
+  frontend:
+    build: ./frontend
+    image: smart-building-frontend:0.1.0
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    environment:
+      BACKEND_HOST: backend
+      BACKEND_PORT: "8000"
+    networks:
+      - app
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101
+      - /etc/nginx/conf.d:uid=101,gid=101
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+    restart: unless-stopped
+
+networks:
+  app:

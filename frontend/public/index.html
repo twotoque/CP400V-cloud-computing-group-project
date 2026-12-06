@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Building Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="login-view" class="login" hidden>
+    <form id="login-form" class="card login-card" autocomplete="on">
+      <h1>Smart Building Monitor</h1>
+      <p class="muted">Sign in to view building conditions.</p>
+      <label>Username
+        <input id="login-username" name="username" required maxlength="64" autocomplete="username">
+      </label>
+      <label>Password
+        <input id="login-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+      </label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="primary">Sign in</button>
+      <p class="muted small">No backend yet? Open <a href="?demo">demo mode</a> (simulated data, any username; use “admin” for the admin role).</p>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <h1>Smart Building Monitor</h1>
+      <span id="demo-badge" class="badge" hidden>DEMO · simulated data</span>
+      <span class="spacer"></span>
+      <span id="conn-status" class="conn" aria-live="polite"></span>
+      <span id="user-info" class="muted"></span>
+      <button id="logout-btn" type="button">Sign out</button>
+    </header>
+
+    <div id="outage-banner" class="banner" role="alert" hidden>
+      <strong>Backend unreachable.</strong> Readings below are the last values received and may be out of date.
+    </div>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="warn-title">
+        <h2 id="warn-title">Warnings <span id="warn-count" class="count"></span></h2>
+        <ul id="warning-list" class="warning-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="cur-title">
+        <div class="section-head">
+          <h2 id="cur-title">Current readings</h2>
+          <span class="muted small">Refreshes every <span id="poll-seconds"></span>s · last update <span id="last-update">—</span></span>
+        </div>
+        <div class="filters">
+          <label>Type
+            <select id="type-filter">
+              <option value="">All</option>
+              <option value="temperature">Temperature</option>
+              <option value="humidity">Humidity</option>
+              <option value="occupancy">Occupancy</option>
+            </select>
+          </label>
+          <label><input id="only-warn" type="checkbox"> Only warnings</label>
+        </div>
+        <div class="table-wrap">
+          <table id="readings-table">
+            <thead>
+              <tr>
+                <th>Sensor</th><th>Room</th><th>Type</th><th class="num">Value</th>
+                <th>Status</th><th>Received</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hist-title">
+        <h2 id="hist-title">History</h2>
+        <div class="filters">
+          <label>Sensor <select id="hist-sensor"></select></label>
+          <div class="seg" role="group" aria-label="Time range">
+            <button type="button" data-hours="1">1 h</button>
+            <button type="button" data-hours="24" class="active">24 h</button>
+            <button type="button" data-hours="168">7 d</button>
+            <button type="button" data-hours="720">30 d</button>
+          </div>
+          <label><input id="hist-table-toggle" type="checkbox"> Show as table</label>
+        </div>
+        <p id="hist-title-line" class="chart-title"></p>
+        <div id="hist-chart" class="chart" role="img"></div>
+        <div id="hist-tooltip" class="tooltip" hidden></div>
+        <div id="hist-table" class="table-wrap" hidden></div>
+        <p id="hist-empty" class="muted" hidden>No readings in this range.</p>
+      </section>
+
+      <section class="card" aria-labelledby="thr-title">
+        <h2 id="thr-title">Warning thresholds</h2>
+        <p id="thr-note" class="muted small"></p>
+        <form id="thr-form">
+          <table id="thr-table">
+            <thead><tr><th>Type</th><th>Unit</th><th class="num">Min</th><th class="num">Max</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="thr-msg" class="small" role="status"></p>
+          <button id="thr-save" type="submit" class="primary" hidden>Save thresholds</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="mock-api.js"></script>
+  <script src="api.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
