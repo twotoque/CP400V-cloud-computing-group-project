@@ -149,10 +149,9 @@
       return;
     }
     list.replaceChildren(...items.map(({ r, s }) => h("li", null,
-      statusPill(s),
-      h("span", null, ` ${r.room} · ${TYPE_LABEL[r.type]} `),
-      h("strong", null, `${r.value} ${r.unit}`),
-      h("span", { class: "muted small" }, ` · ${r.sensor_id} · ${ago(r.received_at)}`),
+      h("div", { class: "warn-main" }, statusPill(s), h("strong", null, `${r.value} ${r.unit}`)),
+      h("div", null, `${r.room} · ${TYPE_LABEL[r.type]}`),
+      h("div", { class: "muted small" }, `${r.sensor_id} · ${ago(r.received_at)}`),
     )));
   }
 

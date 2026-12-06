@@ -40,11 +40,11 @@
     const work = hour >= 8 && hour <= 18 ? Math.sin(((hour - 8) / 10) * Math.PI) : 0;
     switch (sensor.type) {
       case "temperature": {
-        const base = sensor.sensor_id === "T-17" ? 26.5 : 21 + (s % 5) * 0.3;
+        const base = sensor.sensor_id === "T-17" ? 28.5 : 21 + (s % 5) * 0.3;
         return +(base + day * 1.6 + noise(s, minute) * 0.6).toFixed(1);
       }
       case "humidity":
-        return +Math.min(100, Math.max(0, 45 + (s % 7) - day * 8 + noise(s, minute) * 3)).toFixed(1);
+        return +Math.min(100, Math.max(0, 45 + (s % 7) + (sensor.sensor_id === "H-05" ? 19 : 0) - day * 8 + noise(s, minute) * 3)).toFixed(1);
       case "occupancy": {
         const cap = sensor.room.includes("Lecture") ? 55 : sensor.room.includes("Classroom") ? 32 : 14;
         return Math.max(0, Math.round(cap * work + noise(s, minute) * 4));
