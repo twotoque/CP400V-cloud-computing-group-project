@@ -1,0 +1,7 @@
+**
+!backend/
+!backend/Dockerfile
+!backend/main.py
+!backend/requirements.txt
+!database/
+!database/init.sql
